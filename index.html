@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Für dich ❤️</title>
+  <style>
+    :root{
+      --bg1:#0b0b12;
+      --bg2:#121225;
+      --card: rgba(255,255,255,.07);
+      --card2: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 24px 70px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(255,126,170,.22), transparent 55%),
+        radial-gradient(900px 600px at 85% 25%, rgba(120,160,255,.18), transparent 60%),
+        radial-gradient(900px 700px at 40% 100%, rgba(255,210,120,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:22px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 16px; border:1px solid var(--border); border-radius:999px;
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .badge{
+      font-size:12px; color:var(--muted);
+      border:1px solid var(--border); padding:6px 10px; border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    .hero{
+      margin-top:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 220px at 20% 0%, rgba(255,126,170,.25), transparent 60%),
+                  radial-gradient(480px 240px at 85% 15%, rgba(120,160,255,.20), transparent 60%);
+      filter: blur(14px);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .hero-inner{position:relative; padding:22px 22px 16px}
+    h1{margin:0;font-size:28px}
+    .sub{margin:8px 0 0; color:var(--muted); line-height:1.5}
+    .grid{
+      display:grid; gap:14px; margin-top:16px;
+      grid-template-columns: 1.15fr .85fr;
+    }
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr}
+    }
+    .card{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+      overflow:hidden;
+    }
+    .card-h{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    .card-h strong{font-size:14px}
+    .card-h span{font-size:12px;color:var(--muted)}
+    .card-b{padding:14px 16px}
+    .pillrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    button{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:12px 14px;
+      border-radius: 16px;
+      cursor:pointer;
+      font-size:14px;
+      transition: transform .12s ease, background .18s ease, border-color .18s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    button:active{transform: translateY(0px) scale(.99)}
+    .primary{
+      background: linear-gradient(135deg, rgba(255,126,170,.45), rgba(120,160,255,.35));
+      border-color: rgba(255,255,255,.22);
+    }
+    .danger{border-color: rgba(255,120,120,.35); background: rgba(255,120,120,.10)}
+    .ghost{background: transparent}
+    .kv{
+      display:grid; gap:10px; grid-template-columns: repeat(4, 1fr);
+    }
+    @media (max-width: 560px){ .kv{grid-template-columns: repeat(2, 1fr);} }
+    .k{
+      padding:12px; border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      text-align:center;
+    }
+    .k .n{font-size:22px; font-weight:800}
+    .k .l{font-size:11px; color:var(--muted); margin-top:2px}
+    .panel{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.12);
+      border-radius: 18px;
+      overflow:hidden;
+    }
+    .panel .p-h{
+      padding:12px 14px; display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      gap:10px;
+    }
+    .panel .p-b{padding:14px}
+    .content{
+      line-height:1.65;
+      font-size:15px;
+      color: rgba(255,255,255,.90);
+      white-space:pre-wrap;
+    }
+    .fadein{animation: fadein .35s ease-out}
+    @keyframes fadein { from{opacity:0; transform: translateY(6px)} to{opacity:1; transform: translateY(0)} }
+
+    .modal{
+      position:fixed; inset:0; display:none;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(8px);
+      padding:18px;
+      z-index:50;
+    }
+    .modal.on{display:flex; align-items:center; justify-content:center;}
+    .sheet{
+      width:min(880px, 100%);
+      border-radius: 26px;
+      border:1px solid rgba(255,255,255,.16);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      box-shadow: 0 28px 90px rgba(0,0,0,.55);
+      overflow:hidden;
+    }
+    .sheet-h{
+      padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .sheet-h strong{font-size:14px}
+    .sheet-b{padding:14px 16px}
+    label{display:block; font-size:12px; color:var(--muted); margin-top:10px}
+    input, textarea{
+      width:100%;
+      margin-top:8px;
+      padding:12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.14);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:98px; resize:vertical}
+    .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .spacer{height:10px}
+    .small{font-size:12px; color:var(--muted)}
+    .reasons{
+      max-height: 290px;
+      overflow:auto;
+      padding-right:6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,.18) transparent;
+    }
+    .reasons::-webkit-scrollbar{ width: 10px; }
+    .reasons::-webkit-scrollbar-thumb{
+      background: rgba(255,255,255,.14);
+      border-radius: 999px;
+      border: 2px solid rgba(0,0,0,.20);
+    }
+    .reasons::-webkit-scrollbar-track{ background: transparent; }
+
+    .reason{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding:12px;
+      margin-bottom:10px;
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(180deg, rgba(255,126,170,.85), rgba(120,160,255,.80));
+      margin-top:6px;
+      flex: 0 0 auto;
+    }
+    .toast{
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+      padding:12px 14px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,10,20,.75);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+      display:none;
+      z-index:60;
+      font-size:13px;
+      color: rgba(255,255,255,.88);
+    }
+    .toast.on{display:block; animation: toast .25s ease-out}
+    @keyframes toast { from{opacity:0; transform:translateX(-50%) translateY(8px)} to{opacity:1; transform:translateX(-50%) translateY(0)} }
+
+    .lockrow{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .pin{display:flex; gap:8px; align-items:center}
+    .pin input{width:180px}
+    .hint{font-size:12px; color:var(--muted)}
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible{
+      outline: 2px solid rgba(255,255,255,.28);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 6px rgba(255,126,170,.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">❤️ <span id="titleName">mein Schatz</span></div>
+      <div class="badge" id="badge">privat • nur für euch</div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-inner">
+        <h1>Eine kleine Welt nur für euch</h1>
+        <div class="sub" id="subtitle">
+          Tippe dich durch kleine Überraschungen — und öffne den Brief mit eurem Codewort.
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-h">
+              <strong>Heute für dich</strong>
+              <span id="dateLine"></span>
+            </div>
+            <div class="card-b">
+              <div class="pillrow">
+                <button class="primary" id="btnReason">✨ Ein schöner Grund</button>
+                <button id="btnWish">🌙 Heute wünsche ich mir…</button>
+                <button id="btnSurprise">🎁 Überraschung</button>
+                <button id="btnGame">🎮 Herz-Duell</button>
+                <button id="btnOpenLetter">🔒 Brief öffnen</button>
+                <button class="ghost" id="btnCustomize">⚙️ Personalisieren</button>
+              </div>
+
+              <div class="panel" style="margin-top:14px">
+                <div class="p-h">
+                  <strong id="panelTitle">Willkommen ❤️</strong>
+                  <span id="panelMeta" class="small"></span>
+                </div>
+                <div class="p-b">
+                  <div class="content fadein" id="panelContent">
+                    Ich hab dir diese kleine App gebaut — nur um dir zu zeigen, wie wichtig du mir bist.
+                    Tippe oben auf einen Button. 💖
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-top:14px">
+                <div class="p-h">
+                  <strong>Countdown bis zu eurem Moment</strong>
+                  <span class="small" id="countdownLabel"></span>
+                </div>
+                <div class="p-b">
+                  <div class="kv">
+                    <div class="k"><div class="n" id="d">—</div><div class="l">Tage</div></div>
+                    <div class="k"><div class="n" id="h">—</div><div class="l">Stunden</div></div>
+                    <div class="k"><div class="n" id="m">—</div><div class="l">Minuten</div></div>
+                    <div class="k"><div class="n" id="s">—</div><div class="l">Sekunden</div></div>
+                  </div>
+                  <div class="spacer"></div>
+                  <div class="small">Tipp: Stell ein Date-Datum ein — dann zählt es live runter.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">
+              <strong>100 Gründe</strong>
+              <span class="small">sanft scrollen • zum Lächeln</span>
+            </div>
+            <div class="card-b">
+              <div class="reasons" id="reasonsList"></div>
+              <div class="row">
+                <button class="primary" id="btnAddReason">➕ Grund hinzufügen</button>
+                <button class="ghost" id="btnShuffle">🔁 Mischen</button>
+              </div>
+              <div class="small">Klick auf einen Grund, um ihn zu kopieren (für WhatsApp). 😉</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="small" style="margin-top:14px">
+          Gemacht mit Liebe — <span id="fromLine">Ich</span> ❤️
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Modal -->
+  <div class="modal" id="modal">
+    <div class="sheet">
+      <div class="sheet-h">
+        <strong>Personalisieren</strong>
+        <button class="ghost" id="btnClose">✕</button>
+      </div>
+      <div class="sheet-b">
+        <div class="small">Alles bleibt auf diesem Gerät gespeichert.</div>
+
+        <label>Ihr Name</label>
+        <input id="inTo" placeholder="z.B. Sarah" />
+
+        <label>Dein Name</label>
+        <input id="inFrom" placeholder="z.B. Max" />
+
+        <label>Codewort / Datum (z.B. 14.02 oder „Sternchen“)</label>
+        <input id="inPin" placeholder="Nur ihr kennt es…" />
+
+        <label>Date-Moment (für Countdown) — Format: 2026-02-14 19:30</label>
+        <input id="inDate" placeholder="z.B. 2026-02-14 19:30" />
+
+        <label>Dein Liebesbrief</label>
+        <textarea id="inLetter" placeholder="Schreib hier deinen Brief…"></textarea>
+
+        <label>„Heute wünsche ich mir…“ Ideen (je Zeile eine)</label>
+        <textarea id="inWishes" placeholder="Eine kleine Nachricht von dir.\nDass wir kurz telefonieren.\nEin Foto von deinem Tag.\n…"></textarea>
+
+        <label>Gründe (je Zeile ein Grund) — Ziel: 30–100</label>
+        <textarea id="inReasons" placeholder="Dein Lächeln…\nWie du mich anschaust…\n…"></textarea>
+
+        <div class="row">
+          <button class="primary" id="btnSave">Speichern</button>
+          <button class="danger" id="btnReset">Zurücksetzen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lock Modal -->
+  <div class="modal" id="lockModal">
+    <div class="sheet">
+      <div class="sheet-h">
+        <strong>🔒 Brief öffnen</strong>
+        <button class="ghost" id="btnLockClose">✕</button>
+      </div>
+      <div class="sheet-b">
+        <div class="small">Gib euer Codewort ein. (Tipp: Datum, Spitzname oder ein Wort nur von euch.)</div>
+        <div class="spacer"></div>
+        <div class="lockrow">
+          <div class="pin">
+            <input id="pinInput" placeholder="Codewort…" />
+          </div>
+          <button class="primary" id="btnUnlock">Öffnen</button>
+        </div>
+        <div class="hint" id="pinHint" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Modal -->
+  <div class="modal" id="gameModal">
+    <div class="sheet">
+      <div class="sheet-h">
+        <strong>🎮 Herz-Duell</strong>
+        <button class="ghost" id="btnGameClose">✕</button>
+      </div>
+      <div class="sheet-b">
+        <div class="small">
+          2-Spieler, abwechselnd. Einer erzeugt einen Code und schickt ihn dem anderen (WhatsApp). Dann habt ihr beide die gleiche Runde.
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="row">
+          <button class="primary" id="btnNewGame">Neue Runde erzeugen</button>
+          <button class="ghost" id="btnJoinGame">Code eingeben</button>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <div class="p-h">
+            <strong id="gameTitle">Bereit?</strong>
+            <span class="small" id="gameMeta"></span>
+          </div>
+          <div class="p-b">
+            <div class="content" id="gameContent">Erzeuge eine Runde oder gib einen Code ein.</div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <button class="primary" id="btnNextTask">Nächste Aufgabe</button>
+          <button id="btnPointA">Punkt Spieler A</button>
+          <button id="btnPointB">Punkt Spieler B</button>
+          <button class="ghost" id="btnResetGame">Spiel zurücksetzen</button>
+        </div>
+
+        <div class="small" style="margin-top:10px" id="scoreLine">A: 0 • B: 0 • Runde: 0/5</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const KEY = "romance_app_v2";
+
+    const defaults = {
+      toName: "mein Schatz",
+      fromName: "Ich",
+      pin: "14.02",
+      dateMoment: "", // "2026-02-14 19:30"
+      letter:
+`Mein Herz,
+
+ich wollte dir etwas sagen, das im Alltag manchmal zu kurz kommt:
+Danke, dass du da bist. Danke für dein Lächeln, deine Geduld, deine Stärke.
+Mit dir fühlt sich die Welt leiser und gleichzeitig heller an.
+
+Ich liebe dich — heute, morgen, immer.
+
+Dein`,
+      wishes: [
+        "Dass du kurz an mich denkst.",
+        "Eine kleine Nachricht von dir.",
+        "Ein Herz-Emoji ohne Grund.",
+        "Dass wir heute Abend kurz telefonieren.",
+        "Eine Sprachnachricht von dir.",
+        "Ein Foto von deinem Moment heute.",
+        "Dass du mir sagst, wie es dir geht.",
+        "Dass wir gleichzeitig aneinander denken.",
+        "Eine Gute-Nacht-Nachricht von dir.",
+        "Dass du mir erzählst, was dich heute lächeln ließ.",
+        "Ein „Ich vermisse dich“ von dir.",
+        "Dass wir zur gleichen Zeit ins Bett gehen.",
+        "Dass du mir schreibst, als wär ich neben dir.",
+        "Ein digitales Küsschen 😘",
+        "Ein kurzes Video-Call-Hallo.",
+        "Ein „Ich liebe dich“, einfach so.",
+        "Dass wir ein Datum fürs Wiedersehen festlegen.",
+        "Dass wir uns heute nah fühlen – egal wie weit weg wir sind."
+      ],
+      surprises: [
+        "Kuss-Gutschein: jederzeit einlösbar. 😘",
+        "Du bekommst heute 3 Komplimente (mindestens).",
+        "Heute Abend: wir machen es uns gemütlich. 🕯️",
+        "Du darfst dir was wünschen — ich sag nicht nein. 😉",
+        "Ich schreibe dir gleich eine Nachricht: „Ich liebe dich.“"
+      ],
+      reasons: [
+        "Weil dein Lächeln meinen Tag rettet.",
+        "Weil du mich verstehst, auch wenn ich wenig sage.",
+        "Weil mit dir selbst Alltag besonders wird.",
+        "Weil du so liebevoll bist.",
+        "Weil ich mich bei dir zuhause fühle.",
+        "Weil du mich besser machst."
+      ]
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const toast = $("toast");
+
+    const state = load();
+    hydrateUI();
+    renderReasons();
+    startCountdown();
+
+    $("dateLine").textContent = new Date().toLocaleDateString("de-DE", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+
+    // Main buttons
+    $("btnReason").addEventListener("click", () => {
+      const reason = pickRandom(state.reasons);
+      setPanel("✨ Ein schöner Grund", "Nur für dich", `Ich liebe dich, weil…\n\n${reason}`);
+      pulsePanel();
+    });
+
+    $("btnWish").addEventListener("click", () => {
+      const w = pickRandom(state.wishes);
+      setPanel("🌙 Heute wünsche ich mir…", "Für Nähe trotz Abstand", w);
+      pulsePanel();
+    });
+
+    $("btnSurprise").addEventListener("click", () => {
+      const s = pickRandom(state.surprises);
+      setPanel("🎁 Überraschung", "pssst…", s);
+      pulsePanel();
+    });
+
+    $("btnOpenLetter").addEventListener("click", () => {
+      $("pinInput").value="";
+      $("pinHint").textContent = state.pin ? `Hinweis: Es hat ${state.pin.length} Zeichen.` : "Hinweis: Setz ein Codewort in „Personalisieren“.";
+      openLock();
+    });
+
+    $("btnCustomize").addEventListener("click", openCustomize);
+    $("btnClose").addEventListener("click", closeCustomize);
+    $("modal").addEventListener("click", (e)=>{ if(e.target.id==="modal") closeCustomize(); });
+
+    $("btnLockClose").addEventListener("click", closeLock);
+    $("lockModal").addEventListener("click", (e)=>{ if(e.target.id==="lockModal") closeLock(); });
+
+    $("btnUnlock").addEventListener("click", tryUnlock);
+    $("pinInput").addEventListener("keydown", (e)=>{ if(e.key==="Enter") tryUnlock(); });
+
+    $("btnAddReason").addEventListener("click", ()=>{
+      const x = prompt("Schreib einen neuen Grund (z.B. „Wie du lachst…“)")?.trim();
+      if(!x) return;
+      state.reasons.unshift(x);
+      save();
+      renderReasons();
+      $("reasonsList").scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Grund hinzugefügt ✅");
+    });
+
+    $("btnShuffle").addEventListener("click", ()=>{
+      state.reasons = shuffle([...state.reasons]);
+      save();
+      renderReasons();
+      $("reasonsList").scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Gemischt 🔁");
+    });
+
+    $("btnSave").addEventListener("click", ()=>{
+      state.toName = $("inTo").value.trim() || defaults.toName;
+      state.fromName = $("inFrom").value.trim() || defaults.fromName;
+      state.pin = $("inPin").value.trim() || defaults.pin;
+      state.dateMoment = $("inDate").value.trim();
+      state.letter = ($("inLetter").value.trim() || defaults.letter);
+      state.wishes = lines($("inWishes").value, defaults.wishes);
+      state.reasons = lines($("inReasons").value, defaults.reasons);
+
+      save();
+      hydrateUI();
+      renderReasons();
+      closeCustomize();
+      showToast("Gespeichert ❤️");
+    });
+
+    $("btnReset").addEventListener("click", ()=>{
+      if(!confirm("Wirklich zurücksetzen?")) return;
+      localStorage.removeItem(KEY);
+      localStorage.removeItem(GAME_KEY);
+      location.reload();
+    });
+
+    function tryUnlock(){
+      const given = $("pinInput").value.trim();
+      if(!state.pin){
+        setPanel("🔒 Brief", "Kein Codewort gesetzt", "Bitte in „Personalisieren“ ein Codewort eintragen.");
+        closeLock();
+        return;
+      }
+      if(given === state.pin){
+        const signed = `${state.letter}\n\n— ${state.fromName} ❤️`;
+        setPanel("💌 Dein Brief", "nur für dich", signed);
+        closeLock();
+        pulsePanel();
+        showToast("Brief geöffnet 💌");
+      }else{
+        showToast("Leider nicht. Versuch’s nochmal 🙂");
+        $("pinInput").focus();
+      }
+    }
+
+    function setPanel(title, meta, text){
+      $("panelTitle").textContent = title;
+      $("panelMeta").textContent = meta || "";
+      const el = $("panelContent");
+      el.classList.remove("fadein");
+      void el.offsetWidth;
+      el.textContent = text;
+      el.classList.add("fadein");
+    }
+
+    function pulsePanel(){
+      const panel = $("panelContent");
+      panel.animate(
+        [{transform:"scale(1)"},{transform:"scale(1.01)"},{transform:"scale(1)"}],
+        {duration:240, easing:"ease-out"}
+      );
+    }
+
+    function openCustomize(){
+      $("inTo").value = state.toName || "";
+      $("inFrom").value = state.fromName || "";
+      $("inPin").value = state.pin || "";
+      $("inDate").value = state.dateMoment || "";
+      $("inLetter").value = state.letter || "";
+      $("inWishes").value = (state.wishes||[]).join("\n");
+      $("inReasons").value = (state.reasons||[]).join("\n");
+      $("modal").classList.add("on");
+    }
+    function closeCustomize(){ $("modal").classList.remove("on"); }
+
+    function openLock(){ $("lockModal").classList.add("on"); setTimeout(()=>$("pinInput").focus(), 80); }
+    function closeLock(){ $("lockModal").classList.remove("on"); }
+
+    function hydrateUI(){
+      $("titleName").textContent = state.toName || defaults.toName;
+      $("fromLine").textContent = state.fromName || defaults.fromName;
+      $("subtitle").textContent = `Tippe dich durch kleine Überraschungen — und öffne den Brief mit eurem Codewort.`;
+      $("countdownLabel").textContent = state.dateMoment ? `Ziel: ${state.dateMoment}` : "Noch kein Date-Moment gesetzt";
+    }
+
+    function renderReasons(){
+      const list = $("reasonsList");
+      list.innerHTML = "";
+      const rs = state.reasons && state.reasons.length ? state.reasons : defaults.reasons;
+      const padded = rs.length >= 30 ? rs : rs.concat(makeFillers(30 - rs.length));
+
+      padded.slice(0,100).forEach((txt, idx)=>{
+        const item = document.createElement("div");
+        item.className = "reason";
+        item.innerHTML = `<div class="dot"></div><div><strong>#${idx+1}</strong><div class="small" style="margin-top:4px">${escapeHtml(txt)}</div></div>`;
+        item.addEventListener("click", async ()=>{
+          await copyToClipboard(txt);
+          showToast("Kopiert ✨");
+        });
+        list.appendChild(item);
+      });
+    }
+
+    function startCountdown(){
+      const tick = ()=>{
+        const target = parseDateTime(state.dateMoment);
+        if(!target){
+          $("d").textContent = "—"; $("h").textContent="—"; $("m").textContent="—"; $("s").textContent="—";
+          return;
+        }
+        const now = new Date();
+        let diff = target - now;
+        if(diff < 0) diff = 0;
+
+        const sec = Math.floor(diff/1000);
+        const days = Math.floor(sec / 86400);
+        const hrs = Math.floor((sec % 86400) / 3600);
+        const mins = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+
+        $("d").textContent = String(days);
+        $("h").textContent = String(hrs).padStart(2,"0");
+        $("m").textContent = String(mins).padStart(2,"0");
+        $("s").textContent = String(s).padStart(2,"0");
+
+        if(diff === 0){
+          $("countdownLabel").textContent = "Es ist soweit ❤️";
+        }
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function parseDateTime(s){
+      if(!s) return null;
+      const m = s.trim().match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})$/);
+      if(!m) return null;
+      const [_, Y, Mo, D, H, Mi] = m;
+      const dt = new Date(Number(Y), Number(Mo)-1, Number(D), Number(H), Number(Mi), 0);
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+
+    function lines(text, fallbackArr){
+      const arr = String(text||"").split("\n").map(s => s.trim()).filter(Boolean);
+      return arr.length ? arr : fallbackArr;
+    }
+
+    function makeFillers(n){
+      const fillers = [
+        "…weil du mich zum Lachen bringst.",
+        "…weil du so liebevoll bist.",
+        "…weil ich dir vertraue.",
+        "…weil du mein Lieblingsmensch bist.",
+        "…weil du mein Herz beruhigst.",
+        "…weil du mich inspirierst.",
+        "…weil du so viel Wärme in dir hast.",
+        "…weil du immer wieder Hoffnung machst."
+      ];
+      const out = [];
+      for(let i=0;i<n;i++) out.push(fillers[i % fillers.length]);
+      return out;
+    }
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("on");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=>toast.classList.remove("on"), 1700);
+    }
+
+    async function copyToClipboard(text){
+      try{
+        await navigator.clipboard.writeText(text);
+      }catch{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+    }
+
+    function pickRandom(arr){
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(a){
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function load(){
+      try{
+        const raw = localStorage.getItem(KEY);
+        if(!raw) return structuredClone(defaults);
+        const p = JSON.parse(raw);
+        return { ...structuredClone(defaults), ...p };
+      }catch{
+        return structuredClone(defaults);
+      }
+    }
+    function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+    // --------------------
+    // Herz-Duell (2 Spieler)
+    // --------------------
+    const GAME_KEY = "romance_app_game_v1";
+
+    // Aufgaben sind extra für „nicht nebeneinander sein“ gemacht
+    const gameTasks = [
+      "Schick eine 10-Sekunden Sprachnachricht: „Ich vermisse dich.“",
+      "Schick ein Foto von deinem Moment gerade (egal wie unspektakulär).",
+      "Schreib 1 Sache, die du heute an mir liebst.",
+      "Sag in einer Sprachnachricht 3 Komplimente in 20 Sekunden.",
+      "Schick ein Herz + einen Grund in einem Satz.",
+      "Beende den Satz: „Wenn du jetzt hier wärst, dann…“ (süß!).",
+      "Wähle ein Lied, das dich an uns erinnert, und schick den Titel.",
+      "Schreib: „Heute wünsche ich mir…“ (ehrlich & liebevoll).",
+      "Mini-Quiz: Rate mein Lieblings… (Essen/Film/Ort).",
+      "Schreib eine 1-Zeile-Liebeserklärung ohne das Wort „Liebe“.",
+      "Schick ein kurzes „Guten Morgen/Gute Nacht“ als Audio.",
+      "Schick ein Emoji-Rätsel: Beschreibe uns mit 3 Emojis."
+    ];
+
+    const game = loadGame();
+
+    $("btnGame").addEventListener("click", ()=>{
+      openGame();
+      refreshGameUI();
+    });
+    $("btnGameClose").addEventListener("click", closeGame);
+    $("gameModal").addEventListener("click", (e)=>{ if(e.target.id==="gameModal") closeGame(); });
+
+    $("btnNewGame").addEventListener("click", ()=>{
+      // Code erzeugen + selben Seed für beide
+      game.code = String(Math.floor(1000 + Math.random()*9000));
+      game.seed = hashToSeed(game.code);
+      game.order = buildOrder(game.seed);
+      game.i = 0;
+      game.a = 0;
+      game.b = 0;
+      game.rounds = 5;
+      game.active = true;
+      saveGame();
+      refreshGameUI(true);
+      showToast("Code erzeugt ✅");
+    });
+
+    $("btnJoinGame").addEventListener("click", ()=>{
+      const c = prompt("Gib den 4-stelligen Code ein (z.B. 5831):")?.trim();
+      if(!c) return;
+      if(!/^\d{4}$/.test(c)){
+        showToast("Bitte 4 Ziffern 🙂");
+        return;
+      }
+      game.code = c;
+      game.seed = hashToSeed(game.code);
+      game.order = buildOrder(game.seed);
+      game.i = 0;
+      game.a = 0;
+      game.b = 0;
+      game.rounds = 5;
+      game.active = true;
+      saveGame();
+      refreshGameUI(true);
+      showToast("Runde geladen ✅");
+    });
+
+    $("btnNextTask").addEventListener("click", ()=>{
+      if(!game.active){
+        showToast("Erst eine Runde starten 🙂");
+        return;
+      }
+      if(game.i >= game.rounds){
+        finishGame();
+        return;
+      }
+      const task = game.order[game.i];
+      $("gameTitle").textContent = "Aufgabe #" + (game.i + 1);
+      $("gameMeta").textContent = "Code: " + (game.code || "—");
+      $("gameContent").textContent = task;
+      game.i += 1;
+      saveGame();
+      refreshScore();
+    });
+
+    $("btnPointA").addEventListener("click", ()=>{
+      if(!game.active) return showToast("Starte erst eine Runde 🙂");
+      game.a += 1; saveGame(); refreshScore(); showToast("Punkt für A ✅");
+    });
+    $("btnPointB").addEventListener("click", ()=>{
+      if(!game.active) return showToast("Starte erst eine Runde 🙂");
+      game.b += 1; saveGame(); refreshScore(); showToast("Punkt für B ✅");
+    });
+
+    $("btnResetGame").addEventListener("click", ()=>{
+      if(!confirm("Spiel wirklich zurücksetzen?")) return;
+      localStorage.removeItem(GAME_KEY);
+      Object.assign(game, loadGame(true));
+      refreshGameUI(true);
+      showToast("Zurückgesetzt 🔄");
+    });
+
+    function openGame(){ $("gameModal").classList.add("on"); }
+    function closeGame(){ $("gameModal").classList.remove("on"); }
+
+    function refreshGameUI(clearTask=false){
+      $("gameMeta").textContent = game.code ? ("Code: " + game.code) : "Noch kein Code";
+      $("gameTitle").textContent = game.active ? "Bereit" : "Bereit?";
+      if(clearTask){
+        $("gameContent").textContent = game.code
+          ? `Schick den Code „${game.code}“ an die andere Person. Dann drückt ihr beide „Nächste Aufgabe“.`
+          : "Erzeuge eine Runde oder gib einen Code ein.";
+      }
+      refreshScore();
+    }
+
+    function refreshScore(){
+      const done = Math.min(game.i, game.rounds || 0);
+      $("scoreLine").textContent = `A: ${game.a} • B: ${game.b} • Runde: ${done}/${game.rounds || 5}`;
+      if(game.active && game.i >= game.rounds){
+        finishGame();
+      }
+    }
+
+    function finishGame(){
+      game.active = false;
+      saveGame();
+      let msg = "";
+      if(game.a > game.b) msg = "Gewinner: Spieler A 🏆";
+      else if(game.b > game.a) msg = "Gewinner: Spieler B 🏆";
+      else msg = "Unentschieden 🤝 (Kuss/Umarmung fällig 😉)";
+      $("gameTitle").textContent = "Fertig!";
+      $("gameMeta").textContent = game.code ? ("Code: " + game.code) : "";
+      $("gameContent").textContent = msg + "\n\nTipp: Neue Runde erzeugen → neuen Code schicken.";
+      refreshScore();
+    }
+
+    function loadGame(reset=false){
+      if(reset){
+        return { code:"", seed:0, order:[], i:0, a:0, b:0, rounds:5, active:false };
+      }
+      try{
+        const raw = localStorage.getItem(GAME_KEY);
+        if(!raw) return { code:"", seed:0, order:[], i:0, a:0, b:0, rounds:5, active:false };
+        const p = JSON.parse(raw);
+        return { code:"", seed:0, order:[], i:0, a:0, b:0, rounds:5, active:false, ...p };
+      }catch{
+        return { code:"", seed:0, order:[], i:0, a:0, b:0, rounds:5, active:false };
+      }
+    }
+
+    function saveGame(){ localStorage.setItem(GAME_KEY, JSON.stringify(game)); }
+
+    function hashToSeed(code){
+      // einfacher, stabiler Seed aus Code
+      let h = 2166136261;
+      for(const ch of String(code)){
+        h ^= ch.charCodeAt(0);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0);
+    }
+
+    function buildOrder(seed){
+      // deterministische Reihenfolge: gleiche Aufgaben bei gleichem Code
+      const arr = [...gameTasks];
+      let s = seed || 1;
+      for(let i=arr.length-1;i>0;i--){
+        s = (Math.imul(1664525, s) + 1013904223) >>> 0; // LCG
+        const j = s % (i+1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+  </script>
+</body>
+</html>
